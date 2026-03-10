@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arun S Prema | Strategy & Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --text-muted: #6e6e73;
+            --accent-blue: #2997ff;
+            --accent-blue-glow: rgba(41, 151, 255, 0.4);
+            --accent-green: #30d158;
+            --accent-green-glow: rgba(48, 209, 88, 0.4);
+            --accent-orange: #ff9f0a;
+            --accent-orange-glow: rgba(255, 159, 10, 0.4);
+            --accent-purple: #bf5af2;
+            --accent-red: #ff453a;
+            --gradient-blue: linear-gradient(135deg, #2997ff 0%, #0071e3 100%);
+            --gradient-green: linear-gradient(135deg, #30d158 0%, #28a745 100%);
+            --gradient-orange: linear-gradient(135deg, #ff9f0a 0%, #ff6b00 100%);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+            --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-card);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            height: 48px;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 24px;
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hero-bg .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-bg .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(41, 151, 255, 0.3) 0%, transparent 70%);
+            top: -200px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .hero-bg .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(191, 90, 242, 0.2) 0%, transparent 70%);
+            top: 20%;
+            right: -150px;
+            animation-delay: -5s;
+        }
+
+        .hero-bg .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(48, 209, 88, 0.2) 0%, transparent 70%);
+            bottom: -100px;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            75% {
+                transform: translate(-30px, -20px) scale(1.02);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 24px;
+            padding: 8px 20px;
+            background: rgba(41, 151, 255, 0.1);
+            border: 1px solid rgba(41, 151, 255, 0.2);
+            border-radius: 100px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s var(--ease-out-expo) 0.2s forwards;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s var(--ease-out-expo) 0.4s forwards;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: inline-block;
+            animation: slideUp 0.8s var(--ease-out-expo) forwards;
+            animation-delay: calc(0.4s + var(--line-index) * 0.1s);
+            transform: translateY(100%);
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title .highlight {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s var(--ease-out-expo) 0.7s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s var(--ease-out-expo) 0.9s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-family: var(--font-main);
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 14px;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+            box-shadow: 0 4px 24px var(--accent-blue-glow);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 32px var(--accent-blue-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn svg {
+            transition: transform 0.3s var(--ease-out-expo);
+        }
+
+        .btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Animated Stats Infographic */
+        .stats-infographic {
+            margin-top: 80px;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out-expo) 1.1s forwards;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            position: relative;
+        }
+
+        .stat-card {
+            position: relative;
+            padding: 40px 48px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card:last-child {
+            border-right: none;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            position: relative;
+        }
+
+        .stat-icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            opacity: 0.15;
+        }
+
+        .stat-card:nth-child(1) .stat-icon::before {
+            background: var(--gradient-blue);
+        }
+
+        .stat-card:nth-child(2) .stat-icon::before {
+            background: var(--gradient-green);
+        }
+
+        .stat-card:nth-child(3) .stat-icon::before {
+            background: var(--gradient-orange);
+        }
+
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stat-card:nth-child(1) .stat-icon svg {
+            stroke: var(--accent-blue);
+        }
+
+        .stat-card:nth-child(2) .stat-icon svg {
+            stroke: var(--accent-green);
+        }
+
+        .stat-card:nth-child(3) .stat-icon svg {
+            stroke: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 56px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .stat-card:nth-child(1) .stat-value {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card:nth-child(2) .stat-value {
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card:nth-child(3) .stat-value {
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Animated counter */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Section Common */
+        section {
+            padding: 140px 24px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s var(--ease-out-expo);
+        }
+
+        .section-eyebrow.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s var(--ease-out-expo) 0.1s;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-description {
+            font-size: 18px;
+            color: var(--text-secondary);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s var(--ease-out-expo) 0.2s;
+        }
+
+        .section-description.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Problems Section with Animated Cards */
+        .problems {
+            background: var(--bg-secondary);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: all 0.8s var(--ease-out-expo);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .problem-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(41, 151, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s var(--ease-out-expo);
+        }
+
+        .problem-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .problem-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(41, 151, 255, 0.2) 0%, rgba(41, 151, 255, 0.05) 100%);
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 24px;
+        }
+
+        .problem-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .problem-description {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .problem-solution {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .solution-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+        }
+
+        .solution-label svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .solution-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .solution-text strong {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Metrics Infographic Section */
+        .metrics {
+            background: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        .metrics-visual {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s var(--ease-out-expo);
+        }
+
+        .metric-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .metric-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .metric-icon-wrap {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .metric-icon-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            opacity: 0.15;
+        }
+
+        .metric-icon-wrap svg {
+            width: 28px;
+            height: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .metric-card.blue .metric-icon-wrap::before { background: var(--gradient-blue); }
+        .metric-card.blue .metric-icon-wrap svg { stroke: var(--accent-blue); }
+        .metric-card.green .metric-icon-wrap::before { background: var(--gradient-green); }
+        .metric-card.green .metric-icon-wrap svg { stroke: var(--accent-green); }
+        .metric-card.orange .metric-icon-wrap::before { background: var(--gradient-orange); }
+        .metric-card.orange .metric-icon-wrap svg { stroke: var(--accent-orange); }
+        .metric-card.purple .metric-icon-wrap::before { background: linear-gradient(135deg, var(--accent-purple) 0%, #9d4edd 100%); }
+        .metric-card.purple .metric-icon-wrap svg { stroke: var(--accent-purple); }
+
+        .metric-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-green);
+            padding: 6px 12px;
+            background: rgba(48, 209, 88, 0.1);
+            border-radius: 100px;
+        }
+
+        .metric-trend svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-card.blue .metric-value { color: var(--accent-blue); }
+        .metric-card.green .metric-value { color: var(--accent-green); }
+        .metric-card.orange .metric-value { color: var(--accent-orange); }
+        .metric-card.purple .metric-value { color: var(--accent-purple); }
+
+        .metric-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .metric-description {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Progress Bar Visualization */
+        .metric-progress {
+            margin-top: 20px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .metric-progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.5s var(--ease-out-expo) 0.5s;
+        }
+
+        .metric-card.visible .metric-progress-bar {
+            transform: scaleX(1);
+        }
+
+        .metric-card.blue .metric-progress-bar { background: var(--gradient-blue); }
+        .metric-card.green .metric-progress-bar { background: var(--gradient-green); }
+        .metric-card.orange .metric-progress-bar { background: var(--gradient-orange); }
+        .metric-card.purple .metric-progress-bar { background: linear-gradient(135deg, var(--accent-purple) 0%, #9d4edd 100%); }
+
+        /* Case Study Timeline */
+        .case-study {
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(48, 209, 88, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .case-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .case-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .case-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(48, 209, 88, 0.1);
+            border: 1px solid rgba(48, 209, 88, 0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 24px;
+        }
+
+        .case-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .case-scope {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        /* Transformation Visual */
+        .transformation-visual {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .transformation-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            opacity: 0;
+            transition: all 0.8s var(--ease-out-expo);
+        }
+
+        .transformation-card.before {
+            transform: translateX(-60px);
+            border: 1px solid rgba(255, 69, 58, 0.2);
+        }
+
+        .transformation-card.after {
+            transform: translateX(60px);
+            border: 1px solid rgba(48, 209, 88, 0.2);
+        }
+
+        .transformation-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .transformation-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .arrow-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-green));
+        }
+
+        .arrow-circle {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-card);
+            border: 3px solid var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 var(--accent-green-glow);
+            }
+            70% {
+                box-shadow: 0 0 0 20px transparent;
+            }
+            100% {
+                box-shadow: 0 0 0 0 transparent;
+            }
+        }
+
+        .arrow-circle svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-green);
+        }
+
+        .transformation-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            padding: 8px 16px;
+            border-radius: 100px;
+        }
+
+        .transformation-card.before .transformation-label {
+            background: rgba(255, 69, 58, 0.1);
+            color: var(--accent-red);
+        }
+
+        .transformation-card.after .transformation-label {
+            background: rgba(48, 209, 88, 0.1);
+            color: var(--accent-green);
+        }
+
+        .transformation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .transformation-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .transformation-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .transformation-card.before .transformation-icon {
+            background: rgba(255, 69, 58, 0.1);
+        }
+
+        .transformation-card.before .transformation-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-red);
+        }
+
+        .transformation-card.after .transformation-icon {
+            background: rgba(48, 209, 88, 0.1);
+        }
+
+        .transformation-card.after .transformation-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-green);
+        }
+
+        .transformation-text h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .transformation-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .case-takeaway {
+            margin-top: 64px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(41, 151, 255, 0.1) 0%, rgba(41, 151, 255, 0.03) 100%);
+            border: 1px solid rgba(41, 151, 255, 0.15);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .case-takeaway p {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .case-takeaway strong {
+            color: var(--accent-blue);
+        }
+
+        /* Crisis Section with Animated Results */
+        .crisis {
+            background: var(--bg-primary);
+        }
+
+        .crisis-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .crisis-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .crisis-story {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s var(--ease-out-expo);
+        }
+
+        .crisis-story.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .crisis-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 159, 10, 0.1);
+            border: 1px solid rgba(255, 159, 10, 0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 24px;
+        }
+
+        .crisis-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .crisis-title {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .crisis-context {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .crisis-solution-list {
+            list-style: none;
+        }
+
+        .crisis-solution-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .crisis-solution-list li .bullet {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 159, 10, 0.15);
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .crisis-solution-list li .bullet svg {
+            width: 12px;
+            height: 12px;
+            stroke: var(--accent-orange);
+        }
+
+        .crisis-results {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s var(--ease-out-expo) 0.2s;
+        }
+
+        .crisis-results.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .result-main {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 159, 10, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-main::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 159, 10, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .result-main-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-value-large {
+            font-size: 80px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 12px;
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-label-large {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .result-detail {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .result-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .result-small {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-small .result-value {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .result-small:first-child .result-value {
+            color: var(--accent-green);
+        }
+
+        .result-small:last-child .result-value {
+            color: var(--accent-blue);
+        }
+
+        .result-small .result-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Differentiators */
+        .differentiators {
+            background: var(--bg-secondary);
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .diff-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.7s var(--ease-out-expo);
+        }
+
+        .diff-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .diff-card:hover {
+            border-color: rgba(41, 151, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .diff-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .diff-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(41, 151, 255, 0.15) 0%, rgba(41, 151, 255, 0.05) 100%);
+            border-radius: 14px;
+        }
+
+        .diff-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--accent-blue);
+        }
+
+        .diff-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .diff-comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .diff-typical, .diff-mine {
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .diff-typical {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .diff-mine {
+            background: linear-gradient(135deg, rgba(41, 151, 255, 0.1) 0%, rgba(41, 151, 255, 0.03) 100%);
+            border: 1px solid rgba(41, 151, 255, 0.2);
+        }
+
+        .diff-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .diff-typical .diff-label {
+            color: var(--text-muted);
+        }
+
+        .diff-mine .diff-label {
+            color: var(--accent-blue);
+        }
+
+        .diff-typical p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .diff-mine p {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--bg-primary);
+        }
+
+        .skills-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 64px;
+        }
+
+        .skills-column {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s var(--ease-out-expo);
+        }
+
+        .skills-column.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skills-column h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .skill-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .skill-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .skill-level {
+            font-size: 13px;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--gradient-blue);
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.2s var(--ease-out-expo) 0.3s;
+        }
+
+        .skills-column.visible .skill-bar-fill {
+            transform: scaleX(1);
+        }
+
+        .skill-detail {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        .education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .education-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .education-degree {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 6px;
+        }
+
+        .education-school {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .education-detail {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .experience-highlight {
+            margin-top: 24px;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(41, 151, 255, 0.1) 0%, rgba(41, 151, 255, 0.03) 100%);
+            border: 1px solid rgba(41, 151, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .experience-number {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .experience-number span {
+            font-size: 28px;
+        }
+
+        .experience-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .experience-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-secondary);
+            text-align: center;
+            padding: 160px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(41, 151, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-title {
+            font-size: clamp(44px, 7vw, 72px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+
+        .contact-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 56px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 56px;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s var(--ease-out-expo);
+            text-decoration: none;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(41, 151, 255, 0.15) 0%, rgba(41, 151, 255, 0.05) 100%);
+            border-radius: 14px;
+            margin: 0 auto 16px;
+        }
+
+        .contact-card-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-blue);
+        }
+
+        .contact-card-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .contact-card-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: rgba(48, 209, 88, 0.1);
+            border: 1px solid rgba(48, 209, 88, 0.25);
+            border-radius: 100px;
+        }
+
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .availability-badge span {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            padding: 32px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .problems-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .transformation-visual {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .transformation-arrow {
+                transform: rotate(90deg);
+                height: 60px;
+            }
+
+            .crisis-layout {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .skills-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .stat-card {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 24px;
+            }
+
+            .stat-card:last-child {
+                border-bottom: none;
+            }
+
+            .metrics-row {
+                grid-template-columns: 1fr;
+            }
+
+            .diff-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .result-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="nav-logo">Arun S Prema</a>
+            <div class="nav-links">
+                <a href="#problems">Challenges</a>
+                <a href="#metrics">Results</a>
+                <a href="#case-study">Case Study</a>
+                <a href="#differentiators">Why Me</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Strategy & Operations</div>
+            <h1 class="hero-title">
+                <span class="line" style="--line-index: 0"><span>I Bridge the Gap Between</span></span>
+                <span class="line" style="--line-index: 1"><span>Strategy Decks and</span></span>
+                <span class="line" style="--line-index: 2"><span class="highlight">Shipped Results</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                Strategy that executes. Analytics that finds money. Results that ship.
+            </p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">
+                    Get in Touch
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#case-study" class="btn btn-secondary">View Case Study</a>
+            </div>
+        </div>
+
+        <!-- Stats Infographic -->
+        <div class="stats-infographic">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value"><span class="counter" data-target="20">0</span>%</div>
+                    <div class="stat-label">Revenue Growth</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">$<span class="counter" data-target="2">0</span>M+</div>
+                    <div class="stat-label">Errors Caught</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value"><span class="counter" data-target="96">0</span>%</div>
+                    <div class="stat-label">Time Saved</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems" id="problems">
+        <div class="section-header">
+            <p class="section-eyebrow">The Hiring Challenge</p>
+            <h2 class="section-title">You Need Someone Who Can Do All Three</h2>
+            <p class="section-description">Not just one. Here's how I solve the problems keeping you up at night.</p>
+        </div>
+        <div class="problems-grid">
+            <div class="problem-card" style="transition-delay: 0s">
+                <div class="problem-number">01</div>
+                <h3 class="problem-title">Incentive Systems That Drain Budget Without Measurable ROI</h3>
+                <p class="problem-description">Partner programs rewarding the wrong behaviors. Budget flowing out with no clear line to revenue impact.</p>
+                <div class="problem-solution">
+                    <div class="solution-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        What I Did
+                    </div>
+                    <p class="solution-text">Redesigned a partner incentive program rewarding volume over margin — produced <strong>20% annual revenue growth</strong> and improved sales mix profitability</p>
+                </div>
+            </div>
+            <div class="problem-card" style="transition-delay: 0.15s">
+                <div class="problem-number">02</div>
+                <h3 class="problem-title">Decisions Made on Gut Feel Instead of Structured Data Analysis</h3>
+                <p class="problem-description">Critical business decisions based on intuition. Hidden inefficiencies bleeding money without visibility.</p>
+                <div class="problem-solution">
+                    <div class="solution-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        What I Did
+                    </div>
+                    <p class="solution-text">Built SQL-based analytical frameworks from scratch. At a $1B+ operation, uncovered <strong>$2M in billing errors</strong> no one knew existed</p>
+                </div>
+            </div>
+            <div class="problem-card" style="transition-delay: 0.3s">
+                <div class="problem-number">03</div>
+                <h3 class="problem-title">Cross-Functional Teams That Can't Align on Strategy or Execution</h3>
+                <p class="problem-description">Siloed departments with competing priorities. Strategy decks that never turn into shipped products.</p>
+                <div class="problem-solution">
+                    <div class="solution-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        What I Did
+                    </div>
+                    <p class="solution-text">Led incentive redesigns requiring Finance, Sales, Supply Chain, and IT alignment across <strong>95 territories</strong>. Turned stakeholder chaos into shipped results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="metrics" id="metrics">
+        <div class="section-header">
+            <p class="section-eyebrow">The Proof</p>
+            <h2 class="section-title">Numbers That Don't Lie</h2>
+        </div>
+        <div class="metrics-visual">
+            <div class="metrics-row">
+                <div class="metric-card blue" style="transition-delay: 0s">
+                    <div class="metric-header">
+                        <div class="metric-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="metric-trend">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            </svg>
+                            Impact
+                        </div>
+                    </div>
+                    <div class="metric-value">$2M+</div>
+                    <div class="metric-label">Financial Errors Caught</div>
+                    <p class="metric-description">Built reconciliation controls from scratch across 8 departments</p>
+                    <div class="metric-progress">
+                        <div class="metric-progress-bar" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="metric-card green" style="transition-delay: 0.1s">
+                    <div class="metric-header">
+                        <div class="metric-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                <polyline points="17 6 23 6 23 12"/>
+                            </svg>
+                        </div>
+                        <div class="metric-trend">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            </svg>
+                            Growth
+                        </div>
+                    </div>
+                    <div class="metric-value">20%</div>
+                    <div class="metric-label">Annual Revenue Growth</div>
+                    <p class="metric-description">Driven by incentive redesign across 140 distributors</p>
+                    <div class="metric-progress">
+                        <div class="metric-progress-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="metric-card orange" style="transition-delay: 0.2s">
+                    <div class="metric-header">
+                        <div class="metric-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="metric-trend">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            </svg>
+                            3.3x
+                        </div>
+                    </div>
+                    <div class="metric-value">15%→50%</div>
+                    <div class="metric-label">Retailer Activation</div>
+                    <p class="metric-description">6,000 targeted retailers converted in 3 months</p>
+                    <div class="metric-progress">
+                        <div class="metric-progress-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-card purple" style="transition-delay: 0.3s">
+                    <div class="metric-header">
+                        <div class="metric-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="metric-trend">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            </svg>
+                            Speed
+                        </div>
+                    </div>
+                    <div class="metric-value">96%</div>
+                    <div class="metric-label">Reporting Time Reduced</div>
+                    <p class="metric-description">From 5 days to 5 hours through automation</p>
+                    <div class="metric-progress">
+                        <div class="metric-progress-bar" style="width: 96%"></div>
+                    </div>
+                </div>
+                <div class="metric-card blue" style="transition-delay: 0.4s">
+                    <div class="metric-header">
+                        <div class="metric-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-trend">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            </svg>
+                            Supply
+                        </div>
+                    </div>
+                    <div class="metric-value">60%</div>
+                    <div class="metric-label">Stock-Out Reduction</div>
+                    <p class="metric-description">Via demand forecasting covering 200+ SKUs</p>
+                    <div class="metric-progress">
+                        <div class="metric-progress-bar" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="metric-card green" style="transition-delay: 0.5s">
+                    <div class="metric-header">
+                        <div class="metric-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </div>
+                        <div class="metric-trend">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            </svg>
+                            Scale
+                        </div>
+                    </div>
+                    <div class="metric-value">$1B+</div>
+                    <div class="metric-label">Budget Analyzed</div>
+                    <p class="metric-description">150+ program budgets audited and optimized</p>
+                    <div class="metric-progress">
+                        <div class="metric-progress-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study" id="case-study">
+        <div class="case-content">
+            <div class="case-header">
+                <div class="case-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    Case Study: Bajaj Electricals
+                </div>
+                <h2 class="case-title">The Transformation</h2>
+                <p class="case-scope">Scope: 95 territories | 140 distributors | 6,000+ retailers</p>
+            </div>
+
+            <div class="transformation-visual">
+                <div class="transformation-card before">
+                    <div class="transformation-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                        Before I Joined
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>Incentives rewarded volume, not margin</h4>
+                            <p>Distorted sales mix toward low-profit products</p>
+                        </div>
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>Only 15% retailer conversion</h4>
+                            <p>On premium activations</p>
+                        </div>
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>No downstream visibility</h4>
+                            <p>Flying blind on actual performance</p>
+                        </div>
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>Frequent stock-outs</h4>
+                            <p>From poor demand planning</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transformation-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-circle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="transformation-card after">
+                    <div class="transformation-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        After My Work
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>20% annual revenue growth</h4>
+                            <p>Via margin-based incentive tiers</p>
+                        </div>
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>50% retailer conversion</h4>
+                            <p>Up from 15%</p>
+                        </div>
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>Full sell-through visibility</h4>
+                            <p>Premium mix +20%</p>
+                        </div>
+                    </div>
+                    <div class="transformation-item">
+                        <div class="transformation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="transformation-text">
+                            <h4>60% fewer stock-outs</h4>
+                            <p>Via demand forecasting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-takeaway">
+                <p>I don't just analyze data. I <strong>find the broken mechanism</strong>, redesign it, align stakeholders, and <strong>deliver measurable results</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Section -->
+    <section class="crisis">
+        <div class="crisis-content">
+            <div class="crisis-layout">
+                <div class="crisis-story">
+                    <div class="crisis-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        Crisis Initiative
+                    </div>
+                    <h2 class="crisis-title">$2M During Lockdown</h2>
+                    <p class="crisis-context">
+                        When COVID hit, the entire market shut down. No shops open, zero foot traffic, sales stalled. Premium fan stock was aging in warehouses. Everyone said it was impossible.
+                    </p>
+                    <ul class="crisis-solution-list">
+                        <li>
+                            <span class="bullet">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14"/>
+                                </svg>
+                            </span>
+                            Launched online campaign using just WhatsApp + Google Forms
+                        </li>
+                        <li>
+                            <span class="bullet">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14"/>
+                                </svg>
+                            </span>
+                            Positioned aging premium fans as "Anti-Viral & Anti-Bacterial"
+                        </li>
+                        <li>
+                            <span class="bullet">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14"/>
+                                </svg>
+                            </span>
+                            Targeted 20% of retailer network for high-end push
+                        </li>
+                    </ul>
+                </div>
+                <div class="crisis-results">
+                    <div class="result-main">
+                        <div class="result-main-content">
+                            <div class="result-value-large">$2M</div>
+                            <div class="result-label-large">Revenue Generated</div>
+                            <div class="result-detail">During complete market shutdown</div>
+                        </div>
+                    </div>
+                    <div class="result-row">
+                        <div class="result-small">
+                            <div class="result-value">$0</div>
+                            <div class="result-label">Marketing Spend</div>
+                        </div>
+                        <div class="result-small">
+                            <div class="result-value">20%</div>
+                            <div class="result-label">Network Activated</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section class="differentiators" id="differentiators">
+        <div class="section-header">
+            <p class="section-eyebrow">Competitive Advantage</p>
+            <h2 class="section-title">What Sets Me Apart</h2>
+            <p class="section-description">Most candidates have one skill. I bring all three.</p>
+        </div>
+        <div class="diff-grid">
+            <div class="diff-card" style="transition-delay: 0s">
+                <div class="diff-header">
+                    <div class="diff-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <h3 class="diff-title">SQL & Analytics</h3>
+                </div>
+                <div class="diff-comparison">
+                    <div class="diff-typical">
+                        <p class="diff-label">Typical Candidate</p>
+                        <p>Knows SQL and dashboards</p>
+                    </div>
+                    <div class="diff-mine">
+                        <p class="diff-label">What I Bring</p>
+                        <p>Built a reconciliation framework across 8 departments and $1B+ budget — caught $2M in errors no one knew existed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="diff-card" style="transition-delay: 0.1s">
+                <div class="diff-header">
+                    <div class="diff-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="diff-title">Strategy Experience</h3>
+                </div>
+                <div class="diff-comparison">
+                    <div class="diff-typical">
+                        <p class="diff-label">Typical Candidate</p>
+                        <p>Has "strategy" experience from consulting decks</p>
+                    </div>
+                    <div class="diff-mine">
+                        <p class="diff-label">What I Bring</p>
+                        <p>Redesigned a live incentive system across 140 distributors — produced 20% revenue growth with measurable ROI</p>
+                    </div>
+                </div>
+            </div>
+            <div class="diff-card" style="transition-delay: 0.2s">
+                <div class="diff-header">
+                    <div class="diff-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3 class="diff-title">Cross-Functional Skills</h3>
+                </div>
+                <div class="diff-comparison">
+                    <div class="diff-typical">
+                        <p class="diff-label">Typical Candidate</p>
+                        <p>Claims cross-functional skills</p>
+                    </div>
+                    <div class="diff-mine">
+                        <p class="diff-label">What I Bring</p>
+                        <p>Aligned Finance, Sales, Supply Chain, and IT on a single incentive rollout across 95 territories — and it shipped</p>
+                    </div>
+                </div>
+            </div>
+            <div class="diff-card" style="transition-delay: 0.3s">
+                <div class="diff-header">
+                    <div class="diff-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="diff-title">Metrics Rigor</h3>
+                </div>
+                <div class="diff-comparison">
+                    <div class="diff-typical">
+                        <p class="diff-label">Typical Candidate</p>
+                        <p>Talks about metrics</p>
+                    </div>
+                    <div class="diff-mine">
+                        <p class="diff-label">What I Bring</p>
+                        <p>Uses holdout groups to distinguish incremental lift from baseline — not just aggregate revenue claims</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="skills-content">
+            <div class="section-header">
+                <p class="section-eyebrow">Capabilities</p>
+                <h2 class="section-title">Skills & Credentials</h2>
+            </div>
+            <div class="skills-layout">
+                <div class="skills-column">
+                    <h3>Technical Skills</h3>
+                    <div class="skill-bars">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">SQL</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 95%"></div>
+                            </div>
+                            <p class="skill-detail">Built analytical frameworks from scratch</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Tableau</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 90%"></div>
+                            </div>
+                            <p class="skill-detail">Dashboard creation and visualization</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Power BI</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 85%"></div>
+                            </div>
+                            <p class="skill-detail">Business intelligence and reporting</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-level">Proficient</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 75%"></div>
+                            </div>
+                            <p class="skill-detail">Data analysis and automation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-column" style="transition-delay: 0.2s">
+                    <h3>Education</h3>
+                    <div class="education-list">
+                        <div class="education-item">
+                            <p class="education-degree">PG Data Science & Analytics</p>
+                            <p class="education-school">McCombs School of Business</p>
+                            <p class="education-detail">University of Texas at Austin</p>
+                        </div>
+                        <div class="education-item">
+                            <p class="education-degree">B.Sc. Mathematics</p>
+                            <p class="education-school">Strong analytical foundation</p>
+                        </div>
+                    </div>
+                    <div class="experience-highlight">
+                        <div class="experience-number">8<span>+</span></div>
+                        <div class="experience-text">
+                            <h4>Strategy & Operations</h4>
+                            <p>Incentive Design | Data Analytics | Cross-Functional Execution</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2 class="contact-title">Ready to Drive Results</h2>
+            <p class="contact-subtitle">Let's talk about how I can deliver measurable impact for your team.</p>
+            <div class="contact-grid">
+                <a href="mailto:arun.padayachi@icloud.com" class="contact-card">
+                    <div class="contact-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card-label">Email</p>
+                    <p class="contact-card-value">arun.padayachi@icloud.com</p>
+                </a>
+                <a href="tel:+17243599803" class="contact-card">
+                    <div class="contact-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card-label">Phone</p>
+                    <p class="contact-card-value">+1 (724) 359-9803</p>
+                </a>
+                <a href="https://linkedin.com/in/arunsprema" target="_blank" class="contact-card">
+                    <div class="contact-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card-label">LinkedIn</p>
+                    <p class="contact-card-value">Connect with me</p>
+                </a>
+            </div>
+            <div class="availability-badge">
+                <div class="availability-dot"></div>
+                <span>Open for Relocation | Available Immediately</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Arun S Prema. Built with purpose.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section-eyebrow, .section-title, .section-description, .problem-card, .metric-card, .transformation-card, .crisis-story, .crisis-results, .diff-card, .skills-column').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animated counters
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            }
+            
+            updateCounter();
+        }
+
+        // Trigger counters when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateCounter(counter, target);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-infographic');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Nav scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 10;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
